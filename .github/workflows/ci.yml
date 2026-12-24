@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Windows PowerShell 5.1 and PowerShell 7
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install test modules
+        shell: pwsh
+        run: |
+          $path = if ('${{ matrix.shell }}' -eq 'powershell') { "$HOME\Documents\WindowsPowerShell\Modules" } else { "$HOME\Documents\PowerShell\Modules" }
+          New-Item -ItemType Directory -Path $path -Force | Out-Null
+          Save-Module -Name Pester -RequiredVersion 5.6.1 -Path $path
+          Save-Module -Name PSScriptAnalyzer -RequiredVersion 1.23.0 -Path $path
+
+      - name: Lint
+        run: |
+          $found = @(Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1 | Where-Object { $_.ScriptPath -notlike '*\tests\*' })
+          $found | Format-Table ScriptName, Line, RuleName, Message -Wrap
+          if ($found.Count -gt 0) { exit 1 }
+
+      - name: Unit tests
+        run: |
+          Import-Module Pester -RequiredVersion 5.6.1
+          Invoke-Pester ./tests -CI -Output Detailed
+
+  # Each part on its own machine: the wide disk scans of some tools are slow.
+  end-to-end:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+        tools:
+          - Ansys
+          - Cadence,Adobe
+          - Plecs,Altium,Matlab
+          - Psim,MultiSim
+          - Proteus,SketchUp,Menus
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: End-to-end tests
+        run: ./tests/EndToEnd.ps1 -Shell ${{ matrix.shell }} -Only ${{ matrix.tools }}
