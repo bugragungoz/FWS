@@ -1,59 +1,24 @@
-## SketchUp Blocker
+<h1 align="center">SketchUp blocker</h1>
+<p align="center"><b>Blocks SketchUp completely with firewall rules and the hosts file.</b></p>
 
-Full network isolation for SketchUp using Windows Firewall rules (exe-only) plus domain blocking via hosts file.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+Extension Warehouse, 3D Warehouse and Trimble Connect stop working. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered SketchUp `.exe` files (inbound + outbound).
-- **Hosts**: Adds SketchUp/Trimble domain entries to the Windows hosts file.
-- **Services**: Detects SketchUp-related Windows services and reports them.
+## Features
 
-### Requirements
+- **Folders:** every folder in `SketchUp` in both `Program Files`; `SketchUp` in `ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Hosts file:** 54 domains, `sketchup.com` and `trimble.com` among them.
+- **Services:** lists the SketchUp and Trimble services and offers to stop or disable the running ones.
+- **Rule prefix:** `SketchUpBlocker`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\SketchUpBlocker\SketchUpBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\SketchUpBlocker\SketchUpBlocker.ps1`
+4. Undo: `.\SketchUpBlocker\SketchUpBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\SketchUpBlocker"
-.\SketchUpBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply full isolation rules.
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool and restore hosts file from backup (if available).
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-- `C:\Program Files\SketchUp\` (all versions)
-- `C:\Program Files (x86)\SketchUp\`
-- `C:\ProgramData\SketchUp\`
-- `%LOCALAPPDATA%\SketchUp\`
-- `%APPDATA%\SketchUp\`
-- Custom path prompt if nothing is found
-
-### Outputs
-
-- **Logs**: `SketchUpBlocker_Logs/SketchUpBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `SketchUpBlocker_Backups/FirewallRules_*.xml`
-- **Reports**: `SketchUpBlocker_Report_*.txt`
-
-### Safety notes
-
-- This tool is intended for full offline use cases. Run **Dry Run** first if you are unsure.
-- This tool changes **Firewall** and the **hosts file**.
-
-### Tool-specific notes
-
-- Domain blocking targets SketchUp/Trimble related endpoints (license, telemetry, updates, warehouses, assets).
-- The goal is full isolation; online services (extensions/warehouses/cloud) are expected to stop working.
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
+[MIT](../LICENSE)

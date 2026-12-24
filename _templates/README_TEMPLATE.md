@@ -1,55 +1,27 @@
-## <ToolName>
+<h1 align="center">{Program} blocker</h1>
+<p align="center"><b>{What it blocks, in one sentence.}</b></p>
 
-<One-line summary. Keep it precise and technical.>
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+{What stops working, and for which version it was written.} {"Not tested with the real program yet" until it is.}
 
-- **Firewall**: Creates Windows Firewall block rules for discovered `.exe` files (inbound/outbound depending on tool).
-- **Optional**: Hosts file changes (domain blocking).
-- **Optional**: IP range blocking.
-- **Optional**: Service detection/reporting.
+## Features
 
-### Requirements
+- **Folders:** `{folder}`.
+- **Search by name:** {the words, or leave the line out}.
+- **Never blocked:** {exceptions, or leave the line out}.
+- **Hosts file:** {number} domains, `{the main one}` among them.
+- **IP rules:** {number} [IP ranges](../docs/MANUAL.md#ip-ranges), for the whole computer.
+- **Services:** {listed only, or stopped on request}.
+- **Rule prefix:** `{prefix}`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\{Tool}Blocker\{Tool}Blocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\{Tool}Blocker\{Tool}Blocker.ps1`
+4. Undo: `.\{Tool}Blocker\{Tool}Blocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\<ToolFolder>"
-.\<ToolScript>.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply blocking actions.
-- **Dry Run**: Analyze and report without making system changes.
-- **Unblock**: Remove rules created by the tool and restore related changes (if applicable).
-- **Rollback**: Restore from backups created by the tool (if applicable).
-
-### Scan locations
-
-List default scan roots and any version-aware scanning logic (wildcards, multi-version folders).
-
-### Outputs
-
-- **Logs**: `<Tool>_Logs/`
-- **Backups**: `<Tool>_Backups/`
-- **Reports**: `<Tool>_Report_*.txt` (or under logs folder, depending on tool)
-
-### Safety notes
-
-- Run in **Dry Run** first to validate scan results.
-- Review what the tool modifies (Firewall / Hosts / IP rules) before applying.
-
-### Tool-specific notes
-
-Document exceptions, preserved online features, localhost license exceptions, allowlists, etc.
-
-### Uninstall
-
-Run the tool and select **Unblock** mode.
-
+[MIT](../LICENSE)

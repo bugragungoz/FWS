@@ -1,0 +1,2 @@
+# Git decides what is text; the scripts work with either line ending.
+* text=auto

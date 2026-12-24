@@ -1,53 +1,23 @@
-## PLECS Blocker
+<h1 align="center">PLECS blocker</h1>
+<p align="center"><b>Blocks Plexim PLECS completely.</b></p>
 
-PowerShell script that blocks PLECS executables via Windows Firewall (inbound and outbound).
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+It has no exceptions: it is made for a local license file, not for a network license. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered PLECS-related `.exe` files (inbound + outbound).
-- **Outputs**: Generates logs, backups, and a report under the script directory.
+## Features
 
-### Requirements
+- **Folders:** `Plexim` in both `Program Files`, `ProgramData` and `%LOCALAPPDATA%`.
+- **Search by name:** folders with `Plexim` or `PLECS` in their name, at any depth in both `Program Files`, `ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Rule prefix:** `App Internet Blocker - PLECS`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\PlecsBlocker\PLECSBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\PlecsBlocker\PLECSBlocker.ps1`
+4. Undo: `.\PlecsBlocker\PLECSBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\PlecsBlocker"
-.\PLECSBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply firewall rules (strict full block).
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool.
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-- Strict full block (no exceptions): inbound + outbound for discovered `.exe` files.
-- Generates logs, backups, and a report under the script directory during execution.
-
-### Outputs
-
-- **Logs**: `PLECSBlocker_Logs/PLECSBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `PLECSBlocker_Backups/FirewallRules_*.json`
-- **Reports**: `PLECSBlocker_Logs/PLECSBlocker_Report_*.txt`
-
-### Safety notes
-
-- Run **Dry Run** first to validate scan results.
-
-### Tool-specific notes
-
-- This tool is a strict full block with no exceptions.
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
-
+[MIT](../LICENSE)

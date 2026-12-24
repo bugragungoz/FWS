@@ -1,60 +1,25 @@
-## MATLAB Blocker
+<h1 align="center">MATLAB blocker</h1>
+<p align="center"><b>Blocks every installed MATLAB release with firewall rules, the hosts file and IP ranges.</b></p>
 
-Blocks MATLAB/MathWorks internet access via Windows Firewall rules (exe-only) and optionally modifies the hosts file and blocks IP ranges.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+The documentation and Add-On downloads on `mathworks.com` stop opening, in the browser too. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered MATLAB `.exe` files (inbound + outbound).
-- **Hosts**: Adds MathWorks domain entries to the Windows hosts file.
-- **IP ranges**: Creates IP range block rules for known MathWorks subnets.
-- **Services**: Detects MATLAB/MathWorks-related Windows services and reports them.
+## Features
 
-### Requirements
+- **Folders:** `C:\Program Files\MATLAB\R*`, `C:\Program Files (x86)\MATLAB`, `C:\ProgramData\MATLAB`, `%LOCALAPPDATA%\MATLAB` and `%APPDATA%\MathWorks`.
+- **Hosts file:** 42 domains, `mathworks.com` among them.
+- **IP rules:** 3 [IP ranges](../docs/MANUAL.md#ip-ranges), for the whole computer.
+- **Services:** lists the MATLAB services and offers to stop or disable the running ones.
+- **Rule prefix:** `MatlabBlocker`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\MatlabBlocker\MatlabBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\MatlabBlocker\MatlabBlocker.ps1`
+4. Undo: `.\MatlabBlocker\MatlabBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\MatlabBlocker"
-.\MatlabBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply firewall + hosts + IP blocks.
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool and restore hosts file from backup (if available).
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-- `C:\Program Files\MATLAB\R*\`
-- `C:\Program Files (x86)\MATLAB\R*\`
-- `C:\ProgramData\MathWorks\`
-- `%LOCALAPPDATA%\MathWorks\`
-- `%APPDATA%\MathWorks\`
-- Custom path prompt if nothing is found
-
-### Outputs
-
-- **Logs**: `MatlabBlocker_Logs/MatlabBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `MatlabBlocker_Backups/FirewallRules_*.xml`
-- **Reports**: `MatlabBlocker_Report_*.txt`
-
-### Safety notes
-
-- Run **Dry Run** first to confirm what will be affected.
-- This tool changes **Firewall**, the **hosts file**, and may add **IP range rules**.
-
-### Tool-specific notes
-
-- Multi-version support via `R*` scan folders (e.g., R2020a+).
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
-
+[MIT](../LICENSE)
