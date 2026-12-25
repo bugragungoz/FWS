@@ -1,7 +1,6 @@
 > [!WARNING]
-> **2. sürüm henüz gerçek programlarla denenmedi.** Windows'ta otomatik testlerden geçti, ama Adobe, MATLAB ve
-> diğerlerinin yerine örnek dosyalarla. Önce hiçbir şeyi değiştirmeyen dry run'ı çalıştırın, engelledikten sonra da
-> ihtiyacınız olan özelliklerin çalıştığına bakın. Bir şey çalışmazsa Unblock ile geri alın ve bir issue açın.
+> **2. sürüm henüz gerçek programlarla denenmedi,** yalnızca Windows'ta örnek dosyalarla. Dry run ile başlayın.
+> Engelledikten sonra bir şey çalışmazsa Unblock ile geri alın ve bir issue açın.
 
 <p align="center">
   <img src="assets/icon.svg" width="96" alt="FWS logosu: duvarda duran yeşil bir ok">
@@ -35,7 +34,7 @@ için de bir genel aracı var. Windows 10 ve 11'de, yalnızca Windows Güvenlik 
 - **Hosts dosyası ve IP aralıkları:** bazı araçlar kullanır, bütün bilgisayarı etkiler; [ne demek olduğu](docs/MANUAL.tr.md#6-sınırlar).
 - **Soru sormadan:** `-Mode` ve `-Force` ile araç başka bir scriptten çalıştırılır.
 
-![MATLAB'in listeden engellenmesi, 22 kural eklenene kadar](docs/demo-block.gif)
+![MATLAB'in listeden engellenmesi, 18 kural eklenene kadar](docs/demo-block.gif)
 
 | Dry run: ne açık kalıyor, ne engelleniyor | Unblock: kurallar ve hosts girdileri silindi |
 |---|---|
@@ -50,8 +49,7 @@ için de bir genel aracı var. Windows 10 ve 11'de, yalnızca Windows Güvenlik 
 
 ## Nasıl yapıldı
 
-İlk sürümler Claude Sonnet 4.5 ve Gemini 2.5 Pro ile, ortak çekirdek ve testler Claude Code ile yazıldı. Engellenen
-IP aralıklarının bazıları [başkalarına ait](docs/MANUAL.tr.md#ip-aralıkları). Kendi bilgisayarınızda yasal
+İlk sürümler Claude Sonnet 4.5 ve Gemini 2.5 Pro ile, ortak çekirdek ve testler Claude Code ile yazıldı. Kendi bilgisayarınızda yasal
 kullanım içindir, yazılım lisanslarını aşmak için değildir. Burada adı geçen üreticilerle bir bağı yoktur.
 
 ## Lisans
