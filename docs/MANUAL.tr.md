@@ -43,10 +43,10 @@ Program güncellenince Block'u yeniden çalıştırın: yalnızca yeni olanlar e
 | [Altium Designer](../AltiumBlocker/README.md) | gelen + giden | 11 | | parça arama, kütüphaneler, giriş |
 | [ANSYS](../AnsysBlocker/README.md) | gelen + giden | | | `127.0.0.1` |
 | [Cadence, OrCAD, PSpice](../CadenceBlocker/README.md) | giden | | | `127.0.0.1` |
-| [MATLAB](../MatlabBlocker/README.md) | gelen + giden | 42 | 3 | |
-| [NI MultiSim](../MultiSimBlocker/README.md) | gelen + giden | 29 | 2 | |
+| [MATLAB](../MatlabBlocker/README.md) | gelen + giden | 42 | 1 | |
+| [NI MultiSim](../MultiSimBlocker/README.md) | gelen + giden | 29 | | |
 | [PLECS](../PlecsBlocker/README.md) | gelen + giden | | | |
-| [Proteus](../ProteusBlocker/README.md) | gelen + giden | 51 | 3 | |
+| [Proteus](../ProteusBlocker/README.md) | gelen + giden | 51 | | |
 | [PSIM](../PsimBlocker/README.md) | gelen + giden | | | |
 | [SketchUp](../SketchUpBlocker/README.md) | gelen + giden | 54 | | |
 | [Diğer programlar](../AppInternetBlocker/README.md) | gelen + giden | | | hariç tuttuğunuz dosya adları |
@@ -80,26 +80,17 @@ da program bulunamadığında 1'dir.
 
 ### IP aralıkları
 
-Herkese açık kayıtlardaki sahipleri; her aralığın ilk adresine Aralık 2026'da bakıldı:
+Her aralık üreticinin adına kayıtlı (herkese açık kayıtlardan Aralık 2026'da kontrol edildi):
 
-| Araç | Aralık | Kayıtlı sahibi |
-|---|---|---|
-| Adobe | `130.248.0.0/16` | Adobe (aralığın ilk kısmı) |
-| Adobe | `192.150.0.0/16` | birçok sahip, ilki Etheric Networks |
-| Adobe | `193.104.215.0/24` | Adobe |
-| MATLAB | `144.212.0.0/16` | MathWorks |
-| MATLAB | `18.101.0.0/16` | Amazon veri merkezi, İspanya |
-| MATLAB | `199.115.0.0/16` | birçok sahip, ilki Avista |
-| MultiSim | `129.170.0.0/16` | Dartmouth College |
-| MultiSim | `129.171.0.0/16` | University of Miami |
-| Proteus | `195.8.215.0/24` | Dailymotion |
-| Proteus | `213.249.225.0/24` | KCOM |
-| Proteus | `82.132.0.0/16` | birçok sahip, ilki CARNET |
+| Araç | Aralık |
+|---|---|
+| Adobe | `130.248.0.0/16`, `192.150.1.0-192.150.24.255`, `193.104.215.0/24` |
+| MATLAB | `144.212.0.0/16` |
 
 ## 7. Sorun giderme
 
 - **Bir site açılmıyor:** araç scriptindeki `Domains` listesinden alan adını ya da `IPRanges` listesinden aralığı silin, sonra
-  Unblock ve yeniden Block çalıştırın. Site hemen açılsın istiyorsanız önce Unblock.
+  Unblock ve yeniden Block çalıştırın.
 - **Hiçbir şey bulunamadı:** menü sizden bir klasör ister. `-Force` ile sormaz.
 - **İlk tarama dakikalar sürüyor:** ANSYS, Cadence, PLECS ve PSIM araçları bütün program klasörlerinde ad arar.
 - **"Running scripts is disabled" hatası:** kurulumdaki `Set-ExecutionPolicy` satırını yeniden çalıştırın. Tek pencere için

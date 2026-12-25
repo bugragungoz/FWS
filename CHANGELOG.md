@@ -15,6 +15,9 @@ Rules and hosts entries made by the older scripts keep their names, so the new o
   removes only the entries of its own tool and leaves the rest byte for byte.
 - **Programs with the same file name** in different folders: only the first got a rule, the others were
   reported as blocked. MATLAB has two `matlab.exe`, for example.
+- **IP ranges that do not belong to the vendor** are no longer blocked: both of MultiSim, all three of Proteus and two of
+  MATLAB. They belong to universities, Dailymotion, Amazon and others, whose sites could stop opening. Adobe keeps only its
+  own part of `192.150.0.0/16`. Block removes the rules of these ranges when an older version made them.
 - A domain counted as blocked when its name was part of another entry or of a comment.
 - Altium and SketchUp never asked for a custom folder when they found nothing.
 - Folders with `[` or `]` in their name were not scanned.
@@ -33,7 +36,7 @@ Rules and hosts entries made by the older scripts keep their names, so the new o
 ### Changed
 
 - The code of the ten program tools is one shared module, `_shared/FwsCore.psm1`. A single script no longer runs
-  without it. Paths, domains, IP ranges and exceptions are unchanged.
+  without it. Paths, domains and exceptions are unchanged.
 - The exit code is 1 when no program was found.
 - One license and one `.gitignore` for the repository.
 - READMEs in one layout, with a user manual in English and Turkish.

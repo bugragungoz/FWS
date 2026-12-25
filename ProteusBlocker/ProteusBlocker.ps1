@@ -6,8 +6,7 @@
     Proteus Internet Access Blocker
 
 .DESCRIPTION
-    Blocks Proteus (Labcenter Electronics) with Windows Firewall rules, hosts file entries and IP
-    range rules.
+    Blocks Proteus (Labcenter Electronics) with Windows Firewall rules and hosts file entries.
 
     Run without parameters for the menu.
 
@@ -132,10 +131,6 @@ $tool = @{
         'proteussoftware.com',
         'www.proteussoftware.com'
     )
-
-    # These ranges are blocked for the whole computer, not only for this program.
-    # Registry entries looked up in December 2026: see "IP ranges" in the README.
-    IPRanges = @('195.8.215.0/24', '213.249.225.0/24', '82.132.0.0/16')
 
     Services = @('*Proteus*', '*Labcenter*')
     ManageServices = $true

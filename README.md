@@ -1,7 +1,6 @@
 > [!WARNING]
-> **Version 2 has not been tested with the real programs yet.** It has passed its automated tests on Windows, with
-> placeholder files instead of Adobe, MATLAB and the others. Start with the dry run, which changes nothing, and check
-> after blocking that the features you need still work. If something does not work, use Unblock and open an issue.
+> **Version 2 has not been tested with the real programs yet,** only with placeholder files on Windows. Start with the
+> dry run. If something does not work after blocking, use Unblock and open an issue.
 
 <p align="center">
   <img src="assets/icon.svg" width="96" alt="FWS logo: a green arrow stopped by a wall">
@@ -33,9 +32,8 @@ else. It runs on Windows 10 and 11, and only while Windows Firewall is on.
 - **Exceptions:** Altium keeps its part search and login; ANSYS and Cadence reach a license server on the same computer.
 - **Several versions at once:** every installed release is found, also when the file names are the same.
 - **Hosts file and IP ranges:** used by some tools, for the whole computer; [what that means](docs/MANUAL.md#6-limits).
-- **Without questions:** `-Mode` and `-Force` run a tool from another script.
 
-![Blocking MATLAB from the list, up to its 22 rules](docs/demo-block.gif)
+![Blocking MATLAB from the list, up to its 18 rules](docs/demo-block.gif)
 
 | Dry run: what stays open and what is blocked | Unblock: rules and hosts entries are gone |
 |---|---|
@@ -51,9 +49,7 @@ else. It runs on Windows 10 and 11, and only while Windows Firewall is on.
 ## How it was made
 
 The first versions were written with Claude Sonnet 4.5 and Gemini 2.5 Pro, the shared engine and the tests with Claude
-Code. Some of the blocked IP ranges belong to
-[someone else](docs/MANUAL.md#ip-ranges). For legal use on your own computer, not for getting around software licenses.
-Not affiliated with the vendors named here.
+Code. For legal use on your own computer, not for getting around software licenses. Not affiliated with the vendors named here.
 
 ## License
 

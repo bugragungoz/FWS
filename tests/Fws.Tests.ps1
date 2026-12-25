@@ -152,6 +152,29 @@ Describe 'engine' {
         $state[0] | Should -Match '^FwsTest - IP Block - 192\.0\.2\.0/24\|Outbound\|Block\|True\|.*192\.0\.2\.0/(24|255\.255\.255\.0)$'
     }
 
+    It 'takes over from a version with other IP ranges' {
+        $script:Tool.IPRanges = @('192.0.2.0/24', '198.51.100.0/24', '203.0.113.0/24')
+        Invoke-Tool $script:Tool 'Block' | Out-Null
+        $before = Get-RuleState
+        $before.Count | Should -Be 14
+        Start-Sleep -Seconds 1
+
+        $script:Tool.IPRanges = @('192.0.2.0/24', '203.0.113.1-203.0.113.9')
+        Invoke-Tool $script:Tool 'DryRun' | Out-Null
+        Get-RuleState | Should -Be $before
+        Invoke-Tool $script:Tool 'Block' | Should -Be 0
+        $state = @(Get-RuleState)
+        $state.Count | Should -Be 12
+        @($state -match 'IP Block - 192\.0\.2\.0/24').Count | Should -Be 2
+        @($state -match 'IP Block - 203\.0\.113\.1-203\.0\.113\.9.*\|203\.0\.113\.1-203\.0\.113\.9$').Count | Should -Be 2
+
+        Invoke-Tool $script:Tool 'Rollback' | Should -Be 0
+        Get-RuleState | Should -Be $before
+        $script:Tool.Remove('IPRanges')
+        Invoke-Tool $script:Tool 'Unblock' | Should -Be 0
+        (Get-TestRule).Count | Should -Be 0
+    }
+
     It 'replaces the rules of the last run when the tool asks for it' {
         $script:Tool.ReplaceRules = $true
         Invoke-Tool $script:Tool 'Block' | Out-Null

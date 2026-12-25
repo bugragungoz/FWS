@@ -102,11 +102,12 @@ foreach ($tool in $tools) {
         # Which of the two same.exe gets the plain rule name depends on the scan order, so their names are left out.
         $oldRules = @($old -replace '^[^|]*(?=\|.*\\same\.exe\|)')
         $newRules = @($state -replace '^[^|]*(?=\|.*\\same\.exe\|)')
-        $lost = @($oldRules | Where-Object { $_ -notin $newRules })
-        $added = @($newRules | Where-Object { $_ -notin $oldRules })
+        # The IP ranges are left out too: version 2 dropped those that do not belong to the vendor.
+        $lost = @($oldRules | Where-Object { $_ -notin $newRules -and $_ -notmatch ' - IP Block - ' })
+        $added = @($newRules | Where-Object { $_ -notin $oldRules -and $_ -notmatch ' - IP Block - ' })
         $lost | ForEach-Object { Write-Host "    only old: $_" }
         $added | ForEach-Object { Write-Host "    only new: $_" }
-        Assert ($lost.Count -eq 0) "all $($old.Count) rules of the old version are there, unchanged"
+        Assert ($lost.Count -eq 0) 'all program rules of the old version are there, unchanged'
         Assert (@($added | Where-Object { $_ -notmatch '\\same\.exe\|' }).Count -eq 0) "the $($added.Count) additional rules are programs the old version skipped"
         Assert (-not (Compare-Object @($oldHosts + 'x') @(@(Get-HostsEntry) + 'x'))) 'the hosts entries are the same'
     }

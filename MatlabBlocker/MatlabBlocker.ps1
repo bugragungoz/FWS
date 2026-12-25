@@ -121,9 +121,8 @@ $tool = @{
         'jp.mathworks.com'
     )
 
-    # These ranges are blocked for the whole computer, not only for this program.
-    # Registry entries looked up in December 2026: see "IP ranges" in the README.
-    IPRanges = @('144.212.0.0/16', '18.101.0.0/16', '199.115.0.0/16')
+    # Blocked for the whole computer, not only for this program: add only ranges that belong to the vendor.
+    IPRanges = @('144.212.0.0/16')
 
     Services = @('*MATLAB*', '*MathWorks*')
     ManageServices = $true

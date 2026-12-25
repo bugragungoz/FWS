@@ -6,8 +6,7 @@
     MultiSim Internet Access Blocker
 
 .DESCRIPTION
-    Blocks NI MultiSim and the Circuit Design Suite with Windows Firewall rules, hosts file entries and
-    IP range rules.
+    Blocks NI MultiSim and the Circuit Design Suite with Windows Firewall rules and hosts file entries.
 
     Run without parameters for the menu.
 
@@ -93,10 +92,6 @@ $tool = @{
         'forums.ni.com',
         'digital.ni.com'
     )
-
-    # These ranges are blocked for the whole computer, not only for this program.
-    # Registry entries looked up in December 2026: see "IP ranges" in the README.
-    IPRanges = @('129.170.0.0/16', '129.171.0.0/16')
 
     Services = @('*National Instruments*', 'NI *', '*Multisim*')
 }
