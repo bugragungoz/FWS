@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (not released)
+## 2.0.0 - 2026-12-25
 
 Rules and hosts entries made by the older scripts keep their names, so the new ones recognize and remove them.
 
