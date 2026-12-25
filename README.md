@@ -1,6 +1,5 @@
 > [!WARNING]
-> **Version 2 has not been tested with the real programs yet,** only with placeholder files on Windows. Start with the
-> dry run. If something does not work after blocking, use Unblock and open an issue.
+> **The new version has not been tested with the real programs yet.**
 
 <p align="center">
   <img src="assets/icon.svg" width="96" alt="FWS logo: a green arrow stopped by a wall">
@@ -14,7 +13,7 @@
   <a href="README.tr.md">Türkçe</a>
 </p>
 
-<p align="center"><a href="https://github.com/bugragungoz/FWS/archive/refs/heads/main.zip"><b>Download</b></a> · <a href="docs/MANUAL.md">User manual</a> · <a href="CHANGELOG.md">Changes</a></p>
+<p align="center"><a href="https://github.com/bugragungoz/FWS/releases/latest"><b>Download</b></a> · <a href="docs/MANUAL.md">User manual</a> · <a href="CHANGELOG.md">Changes</a></p>
 
 ![FWS: the list of tools, with rules for Altium Designer and MATLAB](docs/screenshot-launcher.png)
 
@@ -41,7 +40,7 @@ else. It runs on Windows 10 and 11, and only while Windows Firewall is on.
 
 ## Installation
 
-1. [Download](https://github.com/bugragungoz/FWS/archive/refs/heads/main.zip) the zip and unpack the **whole folder**. A single script does not run on its own.
+1. Download **Source code (zip)** from [Releases](https://github.com/bugragungoz/FWS/releases/latest) and unpack the **whole folder**. A single script does not run on its own.
 2. Open PowerShell **as administrator** in that folder. Windows PowerShell 5.1, which is part of Windows, is enough.
 3. Allow scripts for this window only: `Set-ExecutionPolicy Bypass -Scope Process -Force`
 4. Start the list with `.\FWS.ps1`, choose a program and begin with the dry run.

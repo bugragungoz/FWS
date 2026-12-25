@@ -1,6 +1,5 @@
 > [!WARNING]
-> **2. sürüm henüz gerçek programlarla denenmedi,** yalnızca Windows'ta örnek dosyalarla. Dry run ile başlayın.
-> Engelledikten sonra bir şey çalışmazsa Unblock ile geri alın ve bir issue açın.
+> **Yeni sürüm henüz gerçek programlarla test edilmedi.**
 
 <p align="center">
   <img src="assets/icon.svg" width="96" alt="FWS logosu: duvarda duran yeşil bir ok">
@@ -14,7 +13,7 @@
   <b>Türkçe</b>
 </p>
 
-<p align="center"><a href="https://github.com/bugragungoz/FWS/archive/refs/heads/main.zip"><b>İndir</b></a> · <a href="docs/MANUAL.tr.md">Kullanım kılavuzu</a> · <a href="CHANGELOG.md">Değişiklikler</a></p>
+<p align="center"><a href="https://github.com/bugragungoz/FWS/releases/latest"><b>İndir</b></a> · <a href="docs/MANUAL.tr.md">Kullanım kılavuzu</a> · <a href="CHANGELOG.md">Değişiklikler</a></p>
 
 ![FWS: araç listesi, Altium Designer ve MATLAB için kurallar eklenmiş](docs/screenshot-launcher.png)
 
@@ -41,7 +40,7 @@ için de bir genel aracı var. Windows 10 ve 11'de, yalnızca Windows Güvenlik 
 
 ## Kurulum
 
-1. Zip dosyasını [indirin](https://github.com/bugragungoz/FWS/archive/refs/heads/main.zip) ve **klasörün tamamını** açın. Tek bir script kendi başına çalışmaz.
+1. [Releases](https://github.com/bugragungoz/FWS/releases/latest) sayfasından **Source code (zip)** dosyasını indirin ve **klasörün tamamını** açın. Tek bir script kendi başına çalışmaz.
 2. PowerShell'i bu klasörde **yönetici olarak** açın. Windows'la gelen Windows PowerShell 5.1 yeterli.
 3. Yalnızca bu pencere için scriptlere izin verin: `Set-ExecutionPolicy Bypass -Scope Process -Force`
 4. Listeyi `.\FWS.ps1` ile başlatın, programı seçin ve dry run ile başlayın.
