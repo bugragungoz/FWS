@@ -32,7 +32,6 @@ için de bir genel aracı var. Windows 10 ve 11'de, yalnızca Windows Güvenlik 
 - **İstisnalar:** Altium'da parça arama ve giriş çalışır; ANSYS ve Cadence aynı bilgisayardaki lisans sunucusuna ulaşır.
 - **Aynı anda birden çok sürüm:** kurulu her sürüm bulunur, dosya adları aynı olsa bile.
 - **Hosts dosyası ve IP aralıkları:** bazı araçlar kullanır, bütün bilgisayarı etkiler; [ne demek olduğu](docs/MANUAL.tr.md#6-sınırlar).
-- **Soru sormadan:** `-Mode` ve `-Force` ile araç başka bir scriptten çalıştırılır.
 
 ![MATLAB'in listeden engellenmesi, 18 kural eklenene kadar](docs/demo-block.gif)
 

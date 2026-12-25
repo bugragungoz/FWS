@@ -32,7 +32,6 @@ else. It runs on Windows 10 and 11, and only while Windows Firewall is on.
 - **Exceptions:** Altium keeps its part search and login; ANSYS and Cadence reach a license server on the same computer.
 - **Several versions at once:** every installed release is found, also when the file names are the same.
 - **Hosts file and IP ranges:** used by some tools, for the whole computer; [what that means](docs/MANUAL.md#6-limits).
-- **Without questions:** `-Mode` and `-Force` run a tool from another script.
 
 ![Blocking MATLAB from the list, up to its 18 rules](docs/demo-block.gif)
 
