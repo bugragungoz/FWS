@@ -593,6 +593,26 @@ function Block-FwsDomain {
     }
 }
 
+# IP rules of an earlier version or of a range that was taken out of the settings.
+function Remove-FwsOldAddressRule {
+    param([Parameter(Mandatory = $true)][hashtable]$Tool, [Parameter(Mandatory = $true)][hashtable]$Session)
+
+    $pattern = '^{0} - IP Block - ([0-9a-f.:/-]+)( \(Inbound\))?$' -f [regex]::Escape($Tool.RulePrefix)
+    $old = @(Get-FwsRule -Prefix $Tool.RulePrefix | Where-Object { $_.DisplayName -match $pattern -and $Matches[1] -notin $Tool.IPRanges })
+    if ($old.Count -eq 0) { return }
+
+    Write-FwsStep 'Removing IP ranges that are no longer blocked'
+    if ($Session.DryRun) {
+        foreach ($rule in $old) { Write-Host "    [DRY RUN] Would remove: $($rule.DisplayName)" -ForegroundColor DarkGray }
+        return
+    }
+    try { Write-FwsStatus -Tag OK -Message "Removed $(Remove-FwsRule -Rules $old) old IP rules" }
+    catch {
+        $Session.Failed++
+        Write-FwsStatus -Tag ERROR -Message "Failed to remove old IP rules: $_"
+    }
+}
+
 function Block-FwsAddressRange {
     param([Parameter(Mandatory = $true)][hashtable]$Tool, [Parameter(Mandatory = $true)][hashtable]$Session)
 
@@ -777,6 +797,7 @@ function Invoke-FwsBlock {
         Write-FwsStep 'Blocking domains via the hosts file'
         Block-FwsDomain -Tool $Tool -Session $Session
     }
+    Remove-FwsOldAddressRule -Tool $Tool -Session $Session
     if ($Tool.IPRanges) {
         Write-FwsStep 'Blocking IP ranges'
         Block-FwsAddressRange -Tool $Tool -Session $Session

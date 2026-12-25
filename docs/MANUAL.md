@@ -44,10 +44,10 @@ After an update of the program, run Block again: only what is new is added.
 | [Altium Designer](../AltiumBlocker/README.md) | in + out | 11 | | part search, libraries, login |
 | [ANSYS](../AnsysBlocker/README.md) | in + out | | | `127.0.0.1` |
 | [Cadence, OrCAD, PSpice](../CadenceBlocker/README.md) | out | | | `127.0.0.1` |
-| [MATLAB](../MatlabBlocker/README.md) | in + out | 42 | 3 | |
-| [NI MultiSim](../MultiSimBlocker/README.md) | in + out | 29 | 2 | |
+| [MATLAB](../MatlabBlocker/README.md) | in + out | 42 | 1 | |
+| [NI MultiSim](../MultiSimBlocker/README.md) | in + out | 29 | | |
 | [PLECS](../PlecsBlocker/README.md) | in + out | | | |
-| [Proteus](../ProteusBlocker/README.md) | in + out | 51 | 3 | |
+| [Proteus](../ProteusBlocker/README.md) | in + out | 51 | | |
 | [PSIM](../PsimBlocker/README.md) | in + out | | | |
 | [SketchUp](../SketchUpBlocker/README.md) | in + out | 54 | | |
 | [Any other program](../AppInternetBlocker/README.md) | in + out | | | file names you exclude |
@@ -81,26 +81,17 @@ something failed or no program was found.
 
 ### IP ranges
 
-Owners in the public registries, looked up at the first address of each range in December 2026:
+Each range is registered to the vendor (checked in the public registries in December 2026):
 
-| Tool | Range | Registered to |
-|---|---|---|
-| Adobe | `130.248.0.0/16` | Adobe (the first part of the range) |
-| Adobe | `192.150.0.0/16` | many owners, the first is Etheric Networks |
-| Adobe | `193.104.215.0/24` | Adobe |
-| MATLAB | `144.212.0.0/16` | MathWorks |
-| MATLAB | `18.101.0.0/16` | Amazon data services, Spain |
-| MATLAB | `199.115.0.0/16` | many owners, the first is Avista |
-| MultiSim | `129.170.0.0/16` | Dartmouth College |
-| MultiSim | `129.171.0.0/16` | University of Miami |
-| Proteus | `195.8.215.0/24` | Dailymotion |
-| Proteus | `213.249.225.0/24` | KCOM |
-| Proteus | `82.132.0.0/16` | many owners, the first is CARNET |
+| Tool | Range |
+|---|---|
+| Adobe | `130.248.0.0/16`, `192.150.1.0-192.150.24.255`, `193.104.215.0/24` |
+| MATLAB | `144.212.0.0/16` |
 
 ## 7. Troubleshooting
 
 - **A website stopped opening:** delete the domain from `Domains` or the range from `IPRanges` in the tool script, then
-  unblock and block again. Unblock first if you want the site back at once.
+  unblock and block again.
 - **Nothing was found:** the menu asks for a folder of your own. With `-Force` it does not ask.
 - **The first scan takes minutes:** ANSYS, Cadence, PLECS and PSIM search all program folders for matching names.
 - **"Running scripts is disabled":** run the `Set-ExecutionPolicy` line of the installation again. It counts for one window.

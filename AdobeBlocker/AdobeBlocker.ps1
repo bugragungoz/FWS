@@ -87,9 +87,8 @@ $tool = @{
         'ims-na1.adobelogin.com'
     )
 
-    # These ranges are blocked for the whole computer, not only for this program.
-    # Registry entries looked up in December 2026: see "IP ranges" in the README.
-    IPRanges = @('130.248.0.0/16', '192.150.0.0/16', '193.104.215.0/24')
+    # Blocked for the whole computer, not only for this program: add only ranges that belong to the vendor.
+    IPRanges = @('130.248.0.0/16', '192.150.1.0-192.150.24.255', '193.104.215.0/24')
 
     Services = @('*Adobe*')
     ManageServices = $true
