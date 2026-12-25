@@ -1,60 +1,25 @@
-## Altium Designer Blocker
+<h1 align="center">Altium Designer blocker</h1>
+<p align="center"><b>Blocks Altium Designer selectively: part search, libraries and login keep working.</b></p>
 
-Selective network blocking for Altium Designer that preserves Component Search and login while blocking telemetry and licensing endpoints.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+License, telemetry and update servers are blocked. The servers for parts, libraries and login are left out on purpose. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered Altium `.exe` files (inbound + outbound) except allowlisted components.
-- **Hosts**: Adds a selective block list (telemetry/licensing/update domains only).
-- **Services**: Detects Altium-related Windows services and reports them.
+## Features
 
-### Requirements
+- **Folders:** `Altium\AD*` in both `Program Files`; `Altium` in `C:\ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Never blocked:** files with a text of `AllowedNames` in their name, such as `X2.exe`, `ComponentSearch` or `Login`.
+- **Hosts file:** 11 domains for license, telemetry and updates.
+- **Services:** lists the Altium services and offers to stop or disable the running ones.
+- **Rule prefix:** `AltiumBlocker`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\AltiumBlocker\AltiumDesignerBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\AltiumBlocker\AltiumDesignerBlocker.ps1`
+4. Undo: `.\AltiumBlocker\AltiumDesignerBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\AltiumBlocker"
-.\AltiumDesignerBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply selective blocking rules.
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool and restore hosts file from backup (if available).
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-- `C:\Program Files\Altium\AD*\`
-- `C:\Program Files (x86)\Altium\AD*\`
-- `C:\ProgramData\Altium\`
-- `%LOCALAPPDATA%\Altium\`
-- `%APPDATA%\Altium\`
-- Custom path prompt if nothing is found
-
-### Outputs
-
-- **Logs**: `AltiumBlocker_Logs/AltiumBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `AltiumBlocker_Backups/FirewallRules_*.xml`
-- **Reports**: `AltiumBlocker_Report_*.txt`
-
-### Safety notes
-
-- Run **Dry Run** first to validate that required Altium online features remain reachable.
-
-### Tool-specific notes
-
-- **Preserved online features**: Component Search, Manufacturer Part Search, Octopart/PartQuest/AltiumLive access, authentication/login.
-- **Selective hosts blocking**: Only telemetry/licensing/update domains are blocked. Component and login endpoints are intentionally preserved.
-- **Allowlist-based filtering**: Files matching allowlisted keywords are not blocked.
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
-
+[MIT](../LICENSE)

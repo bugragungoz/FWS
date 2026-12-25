@@ -1,11 +1,13 @@
-# Generated outputs
+# Written by the tools
 *_Logs/
 *_Backups/
 *.log
-*.txt
+testResults.xml
 
-# OS/editor
-.DS_Store
+# Windows, editors
 Thumbs.db
+Desktop.ini
+.DS_Store
 .vscode/
-
+.idea/
+*.tmp

@@ -1,53 +1,33 @@
-## Application Internet Blocker
+<h1 align="center">Blocker for any program</h1>
+<p align="center"><b>Blocks the programs in a folder you choose, and removes the rules again.</b></p>
 
-General-purpose tool to block internet access for a specific application using Windows Firewall rules.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+For everything that has no tool of its own. Version 1 was tried with PuTTY, as the pictures show; version 2 only with placeholder files.
 
-- **Firewall**: Creates block rules for selected targets (recommended: `.exe` only).
-- **Rule management**: List/remove rules created by the tool.
-- **Optional**: System Restore Point prompt (if enabled on the system drive).
-- **Logging**: Writes actions to a log file.
+## Features
 
-### Requirements
+- **A whole folder:** every program in it and its subfolders gets an inbound and an outbound rule.
+- **Exceptions:** leave files out by a word in the name or by the exact name.
+- **Remove:** all rules of this tool, or those of one program.
+- **Restore point:** can create a system restore point first, if System Restore is on.
+- **Log:** `AppBlocker.log` next to the script.
+- **Rule prefix:** `AppBlocker Rule -` and the name you gave.
+- **Limit:** Windows Firewall blocks programs, so rules for other file types than `*.exe` have no effect.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+![Entering the folder of PuTTY](images/5-entering-directory-path.png)
 
-### Usage
+| PuTTY after blocking | Removing its rules |
+|---|---|
+| ![PuTTY reports a network error](images/7-checking-rules.png) | ![Two rules removed from the menu](images/9-removed-rules.png) |
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\AppInternetBlocker"
-.\AppIntBlockerEnhanced.ps1
-```
+## Installation
 
-### Operation modes
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Start the menu: `.\AppInternetBlocker\AppIntBlockerEnhanced.ps1`
+3. Choose `1`, then enter a name and the folder of the program.
+4. Undo: choose `2`, then `A` for all rules or `S` for one program.
 
-This tool provides an interactive menu to:
+## License
 
-- Block internet access for an application
-- Manage/remove rules created by the tool
-- Open Windows Firewall Advanced Security UI
-
-### Scan locations
-
-User-provided application directory (the tool scans within that directory).
-
-### Outputs
-
-- **Logs**: `AppBlocker.log` (in the current working directory)
-
-### Safety notes
-
-- Prefer blocking **executables** only.
-- Consider creating a System Restore Point before applying changes.
-
-### Tool-specific notes
-
-- This tool is general-purpose and does not target any specific vendor.
-
-### Uninstall
-
-Use the tool's rule management menu to remove rules created by the tool.
+[MIT](../LICENSE)

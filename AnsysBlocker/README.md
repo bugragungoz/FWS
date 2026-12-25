@@ -1,53 +1,24 @@
-## ANSYS Blocker
+<h1 align="center">ANSYS blocker</h1>
+<p align="center"><b>Blocks ANSYS, but leaves a license server on the same computer reachable.</b></p>
 
-Blocks ANSYS network traffic via Windows Firewall while preserving localhost license access.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+Written for Electronics Suite 2024 R1. A license server on another computer is blocked. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered ANSYS-related `.exe` files (inbound + outbound).
-- **Localhost exception**: Allows only `127.0.0.1` for local license verification.
-- **Outputs**: Generates logs, backups, and a report under the script directory.
+## Features
 
-### Requirements
+- **Folders:** `AnsysEM` and `ANSYS Inc` in `C:\`, both `Program Files`, `D:\` and `D:\Program Files`; `Ansys` and `ANSYS Inc` in `C:\ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Search by name:** folders with `ANSYS`, `HFSS`, `Maxwell` or `Q3D` in their name, at any depth in both `Program Files`, `ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`. `Maxwell` can match other programs, so check the dry run.
+- **Stays open:** `127.0.0.1`, for the license server `1055@localhost`.
+- **Rule prefix:** `App Internet Blocker - ANSYS`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\AnsysBlocker\ANSYSBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\AnsysBlocker\ANSYSBlocker.ps1`
+4. Undo: `.\AnsysBlocker\ANSYSBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\AnsysBlocker"
-.\ANSYSBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply firewall rules with localhost exception.
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool.
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-The tool scans common ANSYS installation roots and also discovers keyword-matching directories under standard Windows locations.
-
-### Outputs
-
-- **Logs**: `ANSYSBlocker_Logs/ANSYSBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `ANSYSBlocker_Backups/FirewallRules_*.json`
-- **Reports**: `ANSYSBlocker_Logs/ANSYSBlocker_Report_*.txt`
-
-### Safety notes
-
-- Run **Dry Run** first to validate scan results.
-
-### Tool-specific notes
-
-- Uses a remote-address strategy that blocks all IPs except `127.0.0.1` (default license: `1055@localhost`).
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
-
+[MIT](../LICENSE)

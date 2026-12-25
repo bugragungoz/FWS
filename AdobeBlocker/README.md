@@ -1,63 +1,25 @@
-## Adobe Blocker
+<h1 align="center">Adobe blocker</h1>
+<p align="center"><b>Blocks Adobe applications with firewall rules, the hosts file and IP ranges.</b></p>
 
-Blocks Adobe application internet access via Windows Firewall rules (exe-only) and optionally modifies the hosts file and blocks IP ranges.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+Creative Cloud sign-in, activation and content servers stop working. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered Adobe-related `.exe` files (inbound + outbound).
-- **Hosts**: Adds domain entries to the Windows hosts file (activation/licensing/telemetry).
-- **IP ranges**: Creates IP range block rules for known Adobe subnets.
-- **Services**: Detects Adobe-related Windows services and reports them.
+## Features
 
-### Requirements
+- **Folders:** `Adobe` and `Common Files\Adobe` in both `Program Files`; `Adobe` in `C:\ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Hosts file:** 28 domains for activation, account, telemetry and content.
+- **IP rules:** 3 [IP ranges](../docs/MANUAL.md#ip-ranges), for the whole computer.
+- **Services:** lists the Adobe services and offers to stop or disable the running ones.
+- **Rule prefix:** `AdobeBlocker`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\AdobeBlocker\AdobeBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\AdobeBlocker\AdobeBlocker.ps1`
+4. Undo: `.\AdobeBlocker\AdobeBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\AdobeBlocker"
-.\AdobeBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply firewall + hosts + IP blocks.
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool and restore hosts file from backup (if available).
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-- `C:\Program Files\Adobe\`
-- `C:\Program Files (x86)\Adobe\`
-- `C:\Program Files\Common Files\Adobe\`
-- `C:\Program Files (x86)\Common Files\Adobe\`
-- `C:\ProgramData\Adobe\`
-- `%LOCALAPPDATA%\Adobe\`
-- `%APPDATA%\Adobe\`
-- Custom path prompt if nothing is found
-
-### Outputs
-
-- **Logs**: `AdobeBlocker_Logs/AdobeBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `AdobeBlocker_Backups/FirewallRules_*.xml`
-- **Reports**: `AdobeBlocker_Report_*.txt`
-
-### Safety notes
-
-- Run **Dry Run** first to confirm what will be affected.
-- This tool changes **Firewall**, the **hosts file**, and adds **IP range rules**.
-
-### Tool-specific notes
-
-- Hosts entries are written as `0.0.0.0 <domain>` and the hosts file is backed up as `hosts.backup_<SessionId>`.
-- IP blocks are created as separate inbound/outbound rules per range.
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
-
+[MIT](../LICENSE)

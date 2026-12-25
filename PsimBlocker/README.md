@@ -1,55 +1,24 @@
-## PSIM Blocker
+<h1 align="center">PSIM blocker</h1>
+<p align="center"><b>Blocks Altair PSIM at once, without a menu.</b></p>
 
-Blocks Altair PSIM internet access via Windows Firewall rules (exe-only).
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+It covers all Altair software in its folders, not only PSIM. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered PSIM-related `.exe` files (inbound + outbound).
-- **Rule lifecycle**: Removes previously managed rules (by prefix) and recreates them on each run.
+## Features
 
-### Requirements
+- **Folders:** `Altair` in `C:\`, `D:\`, their `Program Files`, `ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Search by name:** folders with `altair` or `psim` in their name, at any depth in the `Program Files` and `ProgramData` of both drives, `%LOCALAPPDATA%` and `%APPDATA%`.
+- **Fresh rules:** each run replaces those of the last one, so programs that are gone keep no rule.
+- **Rule prefix:** `Altair_PSIM_Privacy_Block`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\PsimBlocker\PSIMBlocker.ps1 -Mode DryRun`
+3. Block: `.\PsimBlocker\PSIMBlocker.ps1`
+4. Undo: `.\PsimBlocker\PSIMBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\PsimBlocker"
-.\PSIMBlocker.ps1
-```
+## License
 
-### Operation modes
-
-This tool runs as a single workflow (no interactive modes):
-
-- Discover install directories and relevant `.exe` files
-- Remove previously managed rules
-- Create inbound + outbound block rules
-
-### Scan locations
-
-The tool discovers Altair/PSIM directories using known paths plus keyword-based discovery under common Windows roots.
-
-### Outputs
-
-Firewall rules are created under the group `Altair PSIM Privacy Block`.
-
-### Safety notes
-
-- This tool recreates managed rules on each run; review rule prefix before executing.
-
-### Tool-specific notes
-
-- Uses stable rule naming with a short SHA-256 based hash per executable path.
-
-### Uninstall
-
-Remove rules by prefix:
-
-```powershell
-Get-NetFirewallRule -DisplayName "Altair_PSIM_Privacy_Block*" | Remove-NetFirewallRule
-```
-
+[MIT](../LICENSE)

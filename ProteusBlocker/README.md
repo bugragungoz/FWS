@@ -1,61 +1,25 @@
-## Proteus Blocker
+<h1 align="center">Proteus blocker</h1>
+<p align="center"><b>Blocks Proteus with firewall rules, the hosts file and IP ranges.</b></p>
 
-Blocks Proteus Design Suite internet access via Windows Firewall rules (exe-only) and optionally modifies the hosts file and blocks IP ranges.
+<p align="center"><a href="../README.md">All tools</a> · <a href="../docs/MANUAL.md">User manual</a> · <a href="../CHANGELOG.md">Changes</a></p>
 
-### What it does
+`labcenter.com` stops opening, in the browser too. Not tested with the real program yet, only with placeholder files.
 
-- **Firewall**: Creates block rules for discovered Proteus `.exe` files (inbound + outbound).
-- **Hosts**: Adds Labcenter/Proteus domain entries to the Windows hosts file.
-- **IP ranges**: Creates IP range block rules for known Labcenter subnets.
-- **Services**: Detects Proteus-related Windows services and reports them.
+## Features
 
-### Requirements
+- **Folders:** `Labcenter Electronics` in both `Program Files`, `ProgramData`, `%LOCALAPPDATA%` and `%APPDATA%`; `Proteus\Proteus*` in `C:\` and both `Program Files`.
+- **Hosts file:** 51 domains, `labcenter.com` among them.
+- **IP rules:** 3 [IP ranges](../docs/MANUAL.md#ip-ranges), for the whole computer. None is registered to Labcenter.
+- **Services:** lists the Proteus services and offers to stop or disable the running ones.
+- **Rule prefix:** `ProteusBlocker`.
 
-- Windows 10/11
-- PowerShell 5.1+
-- Administrator privileges
+## Installation
 
-### Usage
+1. Follow the [installation of FWS](../README.md#installation). The script needs the whole folder.
+2. Look at what would be blocked: `.\ProteusBlocker\ProteusBlocker.ps1 -Mode DryRun`
+3. Open the menu to block: `.\ProteusBlocker\ProteusBlocker.ps1`
+4. Undo: `.\ProteusBlocker\ProteusBlocker.ps1 -Mode Unblock`
 
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force
-cd "C:\path\to\FWS\ProteusBlocker"
-.\ProteusBlocker.ps1
-```
+## License
 
-### Operation modes
-
-- **Block**: Apply firewall + hosts + IP blocks.
-- **Dry Run**: Analyze and report without making changes.
-- **Unblock**: Remove firewall rules created by this tool and restore hosts file from backup (if available).
-- **Rollback**: Restore from the most recent backup created by the tool.
-
-### Scan locations
-
-- `C:\Program Files\Labcenter Electronics\Proteus*\`
-- `C:\Program Files (x86)\Labcenter Electronics\Proteus*\`
-- `C:\Proteus\`
-- `C:\ProgramData\Labcenter\`
-- `%LOCALAPPDATA%\Labcenter\`
-- `%APPDATA%\Labcenter\`
-- Custom path prompt if nothing is found
-
-### Outputs
-
-- **Logs**: `ProteusBlocker_Logs/ProteusBlocker_YYYYMMDD_HHMMSS.log`
-- **Backups**: `ProteusBlocker_Backups/FirewallRules_*.xml`
-- **Reports**: `ProteusBlocker_Report_*.txt`
-
-### Safety notes
-
-- Run **Dry Run** first to confirm what will be affected.
-- This tool changes **Firewall**, the **hosts file**, and may add **IP range rules**.
-
-### Tool-specific notes
-
-- Multi-version support via `Proteus*` scan folders.
-
-### Uninstall
-
-Run the script and select **Unblock** mode.
-
+[MIT](../LICENSE)
